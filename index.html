@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114"><meta name="description" content="متتبع وجبات وماكروز شخصي">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>MacroTrack</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#1a1c21;--panel2:#22252b;--text:#f4f5f7;--muted:#a3a8b3;--line:#30343c;--accent:#9be36b;--red:#ff7979}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px calc(86px + env(safe-area-inset-bottom));max-width:720px;margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 14px}h1{font-size:23px;margin:0}h2{font-size:17px;margin:0 0 12px}.sub{color:var(--muted);font-size:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}.hero{background:linear-gradient(135deg,#202a1c,#1a1c21 65%);border-color:#394b30}.cal{font-size:34px;font-weight:800;color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:var(--panel2);padding:12px;border-radius:13px}.metric b{font-size:19px;display:block}.metric span{font-size:12px;color:var(--muted)}.bar{height:6px;background:#363a42;border-radius:9px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--accent);width:0}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}input,select,textarea{width:100%;background:#111318;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;font-size:16px;min-height:44px}button{border:0;border-radius:12px;padding:12px 15px;background:var(--accent);color:#15200f;font-weight:750;font-size:14px;cursor:pointer}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#492626;color:#ffdada}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.tabs{position:fixed;bottom:0;left:0;right:0;background:#17191ef2;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}.tabs button{background:transparent;color:var(--muted);flex:1;max-width:150px;padding:10px 4px}.tabs button.active{color:var(--accent);background:#283123}.view{display:none}.view.active{display:block}.foodrow{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid var(--line)}.foodrow:last-child{border:0}.foodrow small{display:block;color:var(--muted);margin-top:4px}.tag{font-size:11px;color:var(--accent)}.notice{font-size:12px;color:var(--muted);line-height:1.6}.hidden{display:none!important}
+</style></head>
+<body>
+<header><div><h1>MacroTrack <span class="tag">PERSONAL</span></h1><div class="sub">متتبع وجباتك اليومي</div></div><button class="secondary" id="backupTop">نسخة احتياطية</button></header>
+<section id="home" class="view active">
+ <div class="panel hero"><div class="sub">سعرات اليوم</div><div class="cal" id="calTotal">0</div><div class="sub" id="calRemain">حدد هدف السعرات من الإعدادات</div></div>
+ <div class="grid" id="macroCards"></div>
+ <div class="panel"><div class="row"><h2 style="flex:1">وجبات اليوم</h2><span class="sub" id="dateLabel"></span></div><div id="todayMeals"></div></div>
+ <button style="width:100%" id="quickAdd">+ إضافة وجبة</button>
+ <p class="notice">القيم الغذائية تقديرية. الوصفات المنزلية تحتاج إدخال مقاديرها الفعلية للحصول على حساب أدق.</p>
+</section>
+<section id="add" class="view">
+ <div class="panel"><h2>إضافة طعام</h2>
+ <label>الوجبة</label><select id="mealType"><option>الفطور</option><option>الغداء</option><option>العشاء</option><option>سناك</option></select>
+ <label>الطعام أو الوصفة</label><select id="foodSelect"></select>
+ <label>الكمية بالجرام</label><input id="grams" type="number" min="0" step="1" placeholder="مثلاً 250">
+ <div class="panel" style="margin:12px 0;background:var(--panel2)"><div class="sub">القيم لهذه الكمية</div><div id="preview">أدخل الكمية لعرض القيم</div></div>
+ <button style="width:100%" id="addFood">إضافة إلى اليوم</button></div>
+ <div class="panel"><h2>إضافة طعام سريع</h2><p class="notice">أدخل القيم لكل 100 غرام. تُحفظ في قائمة أطعمتك.</p>
+ <label>اسم الطعام</label><input id="newName" placeholder="مثلاً دجاج بتتبيلة البيت">
+ <div class="grid"><div><label>سعرة</label><input id="newK" type="number"></div><div><label>بروتين</label><input id="newP" type="number" step=".1"></div><div><label>كارب</label><input id="newC" type="number" step=".1"></div></div>
+ <div class="row"><div><label>دهون</label><input id="newF" type="number" step=".1"></div><div style="display:flex;align-items:end"><button id="saveFood" style="width:100%">حفظ الطعام</button></div></div></div>
+</section>
+<section id="recipes" class="view">
+ <div class="panel"><h2>وصفاتي ومقاديري</h2><p class="notice">أنشئ وصفة من مكوناتها وأوزانها. أدخل وزن الناتج المطبوخ لتحسب القيم لكل 100 غرام. يمكنك تعديلها لاحقاً.</p>
+ <label>اسم الوصفة</label><input id="recipeName" placeholder="مثلاً دجاج الزبادي">
+ <label>المكونات — اختر الغرام أو الملعقة الكبيرة لكل مكوّن</label>
+ <p class="notice">الصيغة الجديدة لكل سطر: الاسم، الكمية، الوحدة (غرام/ملعقة)، غرامات الملعقة الكبيرة، السعرات لكل 100غ، البروتين، الكارب، الدهون. إذا اخترت الغرام اكتب 0 في خانة غرامات الملعقة. مثال: زبادي,2,ملعقة,15,61,3.5,4.7,3.3</p>
+ <textarea id="recipeIngredients" rows="6" placeholder="صدر دجاج,300,غرام,0,120,23,0,2.6&#10;زبادي,2,ملعقة,15,61,3.5,4.7,3.3&#10;زيت زيتون,1,ملعقة,13.5,884,0,0,100"></textarea>
+ <p class="notice">ملعقة الطعام الكبيرة ليست وزناً ثابتاً؛ أدخل وزن ملعقتك بالغرام لكل مكوّن. مثال الزبادي 15غ والزيت قرابة 13.5غ، وقد تختلف القيم حسب النوع وطريقة التعبئة.</p>
+ <label>وزن الوصفة النهائي بعد الطبخ (غرام)</label><input id="recipeYield" type="number" placeholder="مثلاً 300">
+ <button style="width:100%;margin-top:12px" id="saveRecipe">حساب وحفظ الوصفة</button></div>
+ <div class="panel"><h2>الوصفات المحفوظة</h2><div id="recipeList"></div></div>
+</section>
+<section id="history" class="view"><div class="panel"><h2>السجل</h2><label>اختر اليوم</label><input type="date" id="historyDate"><div id="historyMeals"></div></div></section>
+<section id="settings" class="view"><div class="panel"><h2>الأهداف اليومية</h2><div class="grid"><div><label>السعرات</label><input id="goalK" type="number"></div><div><label>البروتين غ</label><input id="goalP" type="number"></div><div><label>الكارب غ</label><input id="goalC" type="number"></div></div><label>الدهون غ</label><input id="goalF" type="number"><button style="width:100%;margin-top:12px" id="saveGoals">حفظ الأهداف</button></div>
+ <div class="panel"><h2>النسخ الاحتياطي والبيانات</h2><p class="notice">بياناتك محفوظة محلياً على هذا الجهاز. صدّر نسخة احتياطية بانتظام لنقلها أو استعادتها.</p><div class="row"><button id="export">تصدير البيانات</button><button class="secondary" id="importBtn">استيراد نسخة</button><input class="hidden" id="importFile" type="file" accept="application/json"></div><button class="danger" id="clearDay" style="width:100%;margin-top:12px">حذف تسجيلات اليوم</button></div></section>
+<nav class="tabs"><button data-tab="home" class="active">الرئيسية</button><button data-tab="add">إضافة</button><button data-tab="recipes">وصفاتي</button><button data-tab="history">السجل</button><button data-tab="settings">الإعدادات</button></nav>
+<script src="app.js"></script>
+</body></html>
