@@ -49,4 +49,3 @@ $('historyDate').value=today();$('historyDate').onchange=()=>{let arr=db.entries
 function tab(t){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===t));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));if(t==='history')$('historyDate').dispatchEvent(new Event('change'))}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));$('quickAdd').onclick=()=>tab('add');
 $('goalK').value=db.goals.k;$('goalP').value=db.goals.p;$('goalC').value=db.goals.c;$('goalF').value=db.goals.f;
-render();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
